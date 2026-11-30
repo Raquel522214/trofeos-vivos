@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trofeos Vivos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y emotiva, como un pequeño museo de barrio
+   IDEA: la placa grabada de latón de un trofeo y la ficha de su vitrina
+   PICTURE: trofeo de latón ilustrado sobre peana de nogal, con placa y QR
+   COLOUR and TYPE: nogal oscuro, latón y violeta; DM Serif Display + Figtree
+   LAYOUT: bandas a todo ancho, pensado primero para móvil (se abre desde un QR) */
+:root{--bg:#fff;--ink:#2a1d15;--muted:#6d5d50;--line:#e7dfd6;--soft:#f7f3ee;--brass:#9a7024;--violet:#6a2c91;--onv:#fff;--walnut:#2a1d15;--cream:#f3ece4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16110d;--ink:#f3ece4;--muted:#b9aa9b;--line:#3a2e25;--soft:#1f1812;--brass:#d6a94d;--violet:#c99ce8;--onv:#1b0f24;--walnut:#0f0b08}}
+:root[data-theme=dark]{--bg:#16110d;--ink:#f3ece4;--muted:#b9aa9b;--line:#3a2e25;--soft:#1f1812;--brass:#d6a94d;--violet:#c99ce8;--onv:#1b0f24;--walnut:#0f0b08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--violet)}code{overflow-wrap:anywhere;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.soft{background:var(--soft)}.muted{color:var(--muted)}.small{font-size:14px}
+.dark{background:var(--walnut);color:var(--cream)}.dark .muted{color:#c9b8a6}.dark a:not(.btn){color:#e2c27c}
+.violet{background:#5b2580;color:#fff}
+.lead{font-size:18px}
+/* cabecera */
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:8px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"DM Serif Display",serif;font-size:23px;margin-right:auto;min-height:44px}
+.logo svg{width:30px;height:30px;flex:none}
+nav.menu{display:flex;gap:2px;flex-wrap:wrap}
+nav.menu a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500}
+nav.menu a:hover{background:var(--soft)}nav.menu a.on{background:var(--soft);color:var(--violet)}
+.burger{display:none;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:880px){.burger{display:inline-flex}nav.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:8px max(5vw,18px) 16px;border-bottom:1px solid var(--line)}nav.menu.open{display:flex}}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--violet);color:var(--onv);text-decoration:none;border:2px solid var(--violet);cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.dark .btn{background:#d8b4f0;border-color:#d8b4f0;color:#2a1033}.dark .btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.violet .btn{background:#fff;border-color:#fff;color:#5b2580}.violet .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+/* rejillas */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,48px);align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
+.steps h3{display:flex;gap:10px;align-items:baseline}.steps h3 i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--brass);transform:translateY(-3px)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.trofeo{margin:0;text-align:center}.trofeo svg{width:100%;max-width:400px;height:auto}
+.kicker{font-weight:700;color:#e2c27c;margin-bottom:14px}
+/* tarjetas */
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}.card .body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+.card .more{margin-top:auto;color:var(--violet);font-weight:700}
+.card .foto{border-radius:0}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted);margin:0 6px 8px 0;white-space:nowrap}
+.tag.ok{color:var(--violet);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 26px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--violet);color:var(--onv);border-color:var(--violet)}
+/* fotos con hueco */
+.foto{margin:0;position:relative;background:var(--soft);aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,14,10,.78);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.foto .hint{display:none}
+.foto.vacia{border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px}
+.foto.vacia img{display:none}.foto.vacia .hint{display:block;color:var(--muted);font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+/* historia */
+.scan{display:inline-flex;gap:10px;align-items:center;background:var(--soft);padding:6px 14px 6px 8px;border-radius:999px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.scan svg{width:26px;height:26px}
+.hist{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:860px){.hist{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:28px 0;padding:0 0 0 20px;border-left:3px solid var(--brass);font-family:"DM Serif Display",serif;font-size:clamp(22px,2.6vw,27px);line-height:1.25}
+blockquote cite{display:block;font:500 15px Figtree,sans-serif;color:var(--muted);margin-top:10px;font-style:normal}
+.placa{background:linear-gradient(160deg,#ecd189,#b4862f 55%,#87621f);color:#2a1a08;border-radius:8px;padding:18px 20px;display:flex;gap:16px;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(0,0,0,.18);margin-bottom:32px}
+.placa span{display:block;font-family:"DM Serif Display",serif;font-size:21px;line-height:1.2;margin:4px 0}
+.placa small{display:block;font-size:13px}
+.placa .qr{width:70px;height:70px;flex:none;border-radius:4px}
+.tl{list-style:none;padding:0;margin:0 0 36px}
+.tl li{position:relative;padding:0 0 22px 32px}
+.tl li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--brass)}
+.tl li::after{content:"";position:absolute;left:9px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}.tl b{display:block;white-space:nowrap}
+.gracias{background:var(--soft);border-radius:14px;padding:22px}
+.msgs{display:grid;gap:10px;margin:18px 0 10px}
+.msg{background:var(--bg);border-radius:12px;padding:12px 14px}.msg b{display:block;font-size:14px}.msg p{margin:0}
+/* formularios */
+form{display:grid;gap:14px;max-width:580px}
+label{display:grid;gap:6px;font-weight:500}
+label.check{display:flex;gap:10px;align-items:center;font-weight:400}label.check input{width:22px;height:22px;min-height:0}
+input,textarea,select{font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start}
+.ok-msg{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;margin:0}
+form.sent .ok-msg{display:block}
+/* packs */
+.pack{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);display:flex;flex-direction:column}
+.pack.top{border:2px solid var(--violet)}
+.pack .precio{font-family:"DM Serif Display",serif;font-size:40px;line-height:1.1;white-space:nowrap;margin:4px 0 10px}
+.pack .precio small{font:500 15px Figtree,sans-serif;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:28px}details p{margin:10px 0 0}
+ul.list{padding-left:20px;margin:0 0 1em}ul.list li{margin-bottom:6px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:18px}
+.team div{text-align:center}.team i{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:var(--soft);border:2px solid var(--brass);font:22px "DM Serif Display",serif;font-style:normal;color:var(--brass)}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+footer a{display:block;padding:4px 0}
+main>section{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#inicio" aria-label="Trofeos Vivos, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h16c0 8-3 12.5-8 13.5C11 16.5 8 12 8 4z" fill="#c39437"/><path d="M8.5 6.5C4 6.5 4.5 13 10 13.5M23.5 6.5c4.5 0 4 6.5-1.5 7" fill="none" stroke="#c39437" stroke-width="2"/><rect x="14" y="17" width="4" height="6" fill="#c39437"/><rect x="8.5" y="23" width="15" height="6" rx="1.5" fill="#6a2c91"/></svg>
+      Trofeos Vivos
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="#historias">Historias</a>
+      <a href="#dona">Dona tu trofeo</a>
+      <a href="#torneo">Organiza tu torneo</a>
+      <a href="#nosotros">Quiénes somos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="band dark">
+  <div class="wrap cols">
+    <div>
+      <h3>Trofeos Vivos</h3>
+      <p class="muted">Empresa social que da una segunda vida a los trofeos de nuestros mayores en el deporte femenino de base.</p>
+    </div>
+    <div>
+      <b>La web</b>
+      <a href="#historias">Historias</a><a href="#dona">Dona tu trofeo</a><a href="#torneo">Organiza tu torneo</a><a href="#nosotros">Quiénes somos</a>
+    </div>
+    <div>
+      <b>Contacto</b>
+      <p class="muted">hola@trofeosvivos.es<br>91 000 00 00 · lunes a viernes, de 10 a 14 h<br>Taller en Getafe, Madrid</p>
+    </div>
+  </div>
+  <p class="wrap small muted" style="margin-top:28px">Prototipo académico · Creatividad e Innovación aplicada a la resolución de problemas · UC3M 2026. Las personas, historias, precios y direcciones son de ejemplo.</p>
+</footer>
+
+<script>
+{
+const H = [
+  {id:'0147', nombre:'María Luisa Gómez', corto:'María Luisa', deporte:'Atletismo', prueba:'800 metros lisos', anio:1972, lugar:'Madrid', evento:'Campeonato Provincial de Madrid',
+   titulo:'La chica que corría con las zapatillas de su hermano',
+   resumen:'Ganó los 800 metros en 1972, cuando casi nadie iba a ver correr a una chica.',
+   p:['En 1972 María Luisa tenía 22 años. Trabajaba por las mañanas en una mercería de Lavapiés y entrenaba por las tardes en un descampado de Carabanchel. No tenía zapatillas de clavos: corría con unas viejas de su hermano, con dos pares de calcetines para que no se le salieran.',
+      'Aquel mayo se presentó al Campeonato Provincial de Madrid casi a escondidas y ganó los 800 metros con más de dos segundos de ventaja. En la grada solo estaban su madre y una vecina. «Mi padre decía que correr no era cosa de señoritas», recuerda.',
+      'Después llegaron la boda, tres hijos y cuarenta años sin volver a competir. El trofeo pasó del salón a una caja del altillo. En 2025 su nieta Sara vio en el colegio un cartel de Trofeos Vivos y le preguntó si todavía lo tenía. Lo tenía.',
+      'Hoy el trofeo de María Luisa es de las campeonas alevines del CD Las Encinas. Ella misma se lo entregó en la final.'],
+   cita:'Cuando gané no vino nadie a aplaudirme. Ver a esas niñas levantarlo con todo el pabellón gritando fue como ganar otra vez.',
+   donado:{anio:2025, txt:'Su nieta Sara vio nuestro cartel en el colegio y nos escribió.'},
+   rest:'Pulido del latón, peana nueva de roble y placa grabada con QR.',
+   destino:{anio:2026, quien:'Equipo Alevín Femenino del CD Las Encinas', placa:'Campeonas · Torneo Femenino Alevín · Getafe 2026', entrega:'María Luisa se lo entregó en la final de fútbol sala del 14 de marzo.'}},
+  {id:'0152', nombre:'Antonio Ruiz', corto:'Antonio', deporte:'Ciclismo', prueba:'Categoría juvenil', anio:1974, lugar:'Navacerrada', evento:'Subida al Puerto de Navacerrada',
+   titulo:'El cartero que subía puertos',
+   resumen:'Repartía cartas en bicicleta por la sierra y un domingo se atrevió con el puerto.',
+   p:['Antonio empezó a trabajar de cartero con 17 años. Su herramienta era una bicicleta de hierro de su tío, sin cambios, con la que hacía cuarenta kilómetros al día entre los pueblos de la sierra.',
+      'En 1974 un compañero le apuntó en broma a la subida juvenil de Navacerrada. Antonio llegó arriba el primero, con la camisa del uniforme puesta. Desde entonces guardaba el trofeo junto a su gorra de cartero.'],
+   cita:'Que ahora lo tenga una chica que juega al baloncesto me parece lo más bonito que le ha pasado a ese trofeo.',
+   donado:{anio:2025, txt:'Lo trajo él mismo a un punto de recogida.'},
+   rest:'Reconstrucción de la figura del ciclista y peana nueva.',
+   destino:{anio:2026, quien:'Equipo infantil femenino del CB Leganés Norte', placa:'Campeonas · Liga Escolar Infantil · Leganés 2026', entrega:'Antonio lo entregó acompañado de su nieto Hugo.'}},
+  {id:'0163', nombre:'Pilar Sanz', corto:'Pilar', deporte:'Baloncesto', prueba:'Máxima anotadora', anio:1981, lugar:'Alcorcón', evento:'Torneo de Semana Santa de Alcorcón',
+   titulo:'Treinta y un puntos con zapatillas de lona',
+   resumen:'Fue la máxima anotadora de un torneo en el que su equipo tuvo que pedir prestada la pista.',
+   p:['En 1981 el equipo femenino del barrio de Pilar no tenía pabellón: entrenaban en el patio de un colegio cuando los chicos terminaban. Para el torneo de Semana Santa tuvieron que pedir la pista prestada a un club vecino.',
+      'Pilar metió 31 puntos en la final y se llevó el trofeo a la máxima anotadora. Después fue profesora de Educación Física durante 35 años y entrenó a cientos de niñas.'],
+   cita:'Toda la vida he dicho a mis alumnas que la pista también es suya. Este trofeo lo dice mejor que yo.',
+   donado:{anio:2025, txt:'Lo donó a través del centro de mayores de su barrio.'},
+   rest:'Limpieza del baño dorado y placa nueva.',
+   destino:{anio:2026, quien:'La jugadora más valiosa del torneo', placa:'MVP · Torneo Femenino Cadete de Baloncesto · Fuenlabrada 2026', entrega:'Pilar bajó a la pista a entregarlo y la grada se puso en pie.'}},
+  {id:'0171', nombre:'José Martín', corto:'José', deporte:'Balonmano', prueba:'Mejor portero', anio:1968, lugar:'Getafe', evento:'Liga de Empresas de Getafe',
+   titulo:'El portero de la fábrica',
+   resumen:'Paraba penaltis en la liga de empresas los sábados, al salir del turno de mañana.',
+   p:['José trabajó cuarenta años en una fábrica de Getafe. Los sábados, al terminar el turno, jugaba de portero con el equipo de la empresa en una liga que se disputaba en campos de tierra.',
+      'En 1968 le dieron el trofeo al mejor portero de la liga. Hoy tiene 80 años y asegura que todavía sabe hacia dónde va a tirar cualquiera.'],
+   cita:'Me hace ilusión pensar que una niña lo pondrá en su habitación y se acordará de un señor que paraba penaltis.',
+   donado:{anio:2026, txt:'Su hija nos llamó después de ver una entrega en Getafe.'},
+   rest:'Pulido terminado; falta grabar la placa.',
+   destino:null, estado:'Reservado para el Torneo de Navidad de Balonmano Infantil de Getafe, en diciembre de 2026.'},
+  {id:'0178', nombre:'Carmen López', corto:'Carmen', deporte:'Natación', prueba:'100 metros braza', anio:1979, lugar:'Madrid', evento:'Trofeo de la Piscina Municipal de Vallecas',
+   titulo:'La que aprendió a nadar a los veinte',
+   resumen:'No supo nadar hasta los veinte años. A los veintidós ganó su primera carrera.',
+   p:['Carmen se crio en un pueblo de Jaén sin piscina ni río cerca. Cuando llegó a Madrid con 20 años se apuntó a clases para adultos en Vallecas porque le daba vergüenza no saber nadar.',
+      'Dos años después ganó los 100 metros braza del trofeo de la piscina municipal. Siguió nadando cada mañana hasta los 70.'],
+   cita:'Nunca es tarde para empezar. Eso es lo que quiero que le cuente este trofeo a quien lo gane.',
+   donado:{anio:2025, txt:'Lo dejó en el punto de recogida del polideportivo.'},
+   rest:'Restauración de la figura de la nadadora y peana nueva de roble.',
+   destino:{anio:2026, quien:'La nadadora elegida por sus compañeras', placa:'Premio a la deportividad · Liga Femenina de Natación Infantil · Madrid 2026', entrega:'Carmen lo entregó en la última jornada de la liga.'}},
+  {id:'0185', nombre:'Manuel Ortega', corto:'Manuel', deporte:'Fútbol', prueba:'Máximo goleador', anio:1985, lugar:'Móstoles', evento:'Torneo de Peñas de Móstoles',
+   titulo:'Veintidós goles y una promesa',
+   resumen:'Le prometió a su hija que algún día una chica ganaría un trofeo de goleadora.',
+   p:['Manuel marcó 22 goles en el torneo de peñas de 1985. Su hija Elena, que entonces tenía seis años, quería jugar al fútbol, pero en el barrio no había ningún equipo de chicas.',
+      'Manuel le prometió que algún día una chica ganaría un trofeo de goleadora. Cuarenta años después, padre e hija nos trajeron juntos su trofeo para cumplir la promesa.'],
+   cita:'Se lo prometí a mi hija en 1985. Ha tardado, pero lo hemos cumplido.',
+   donado:{anio:2025, txt:'Manuel y su hija Elena lo trajeron juntos al taller.'},
+   rest:'Pulido, figura rota sustituida por otra recuperada y placa nueva.',
+   destino:{anio:2026, quien:'La máxima goleadora del torneo', placa:'Máxima goleadora · Torneo Femenino de Fútbol 7 · Móstoles 2026', entrega:'Manuel y Elena lo entregaron juntos.'}},
+  {id:'0190', nombre:'Rosa Díaz', corto:'Rosa', deporte:'Tenis de mesa', prueba:'Individual femenino', anio:1983, lugar:'Madrid', evento:'Campeonato del barrio de Usera',
+   titulo:'La reina de la mesa del bar',
+   resumen:'Aprendió en la mesa de ping-pong del bar de sus padres y no perdió ni un set en todo el campeonato.',
+   p:['Los padres de Rosa tenían un bar en Usera con una mesa de ping-pong al fondo. Rosa jugaba contra los clientes al salir del colegio y, según ella, les ganaba a casi todos.',
+      'En 1983 ganó el campeonato del barrio sin perder un solo set. Hoy enseña a jugar a sus vecinas en el centro de mayores.'],
+   cita:'Que lo gane una chica que esté empezando. Yo también empecé en una mesa que no era de nadie.',
+   donado:{anio:2026, txt:'Lo donó tras una charla que dimos en su centro de mayores.'},
+   rest:'Limpieza y peana nueva, en curso en el taller.',
+   destino:null, estado:'Esperando a su nueva campeona.'}
+];
+
+const SEED = {
+  '0147':[
+    {n:'Lucía, 11 años', t:'¡Gracias, María Luisa! Lo hemos puesto en el vestuario para verlo antes de cada partido.'},
+    {n:'Equipo Alevín del CD Las Encinas', t:'Cuando nos contaron tu historia después de la final nos emocionamos todas. Eres nuestra abuela de equipo.'},
+    {n:'Marta, entrenadora', t:'Gracias por recordarles a mis jugadoras que las mujeres siempre han competido, aunque nadie mirara.'}],
+  '0163':[{n:'Irene, 15 años', t:'¡Gracias, Pilar! Lo de tener que pedir la pista prestada me ha dejado flipando.'}]
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const qr = (seed, attrs) => {
+  let s = parseInt(seed, 10) || 7, r = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    const f = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+    if (!f && rnd() > .52) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  const fp = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+  return `<svg ${attrs || ''} viewBox="-1 -1 23 23" aria-hidden="true"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#1a1208">${r}${fp(0,0)}${fp(14,0)}${fp(0,14)}</g></svg>`;
+};
+
+const foto = (src, cap) => `<figure class="foto"><img src="${src}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption><span class="hint">Foto pendiente<br><code>${src}</code></span></figure>`;
+
+const estado = h => h.destino ? ['entregado','Entregado'] : (h.estado.startsWith('Reservado') ? ['espera','Reservado'] : ['espera','Esperando campeona']);
+
+const trofeoSVG = `<svg viewBox="0 0 400 460" role="img" aria-label="Trofeo de latón restaurado sobre una peana de madera con placa grabada y código QR">
+<defs>
+<linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".35" stop-color="#e9cd86"/><stop offset=".6" stop-color="#c39437"/><stop offset="1" stop-color="#7a561a"/></linearGradient>
+<linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a4f31"/><stop offset="1" stop-color="#4a2f1c"/></linearGradient>
+<linearGradient id="pl" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f0d792"/><stop offset="1" stop-color="#a87b2a"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#e9cd86" stop-opacity=".3"/><stop offset="1" stop-color="#e9cd86" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="200" cy="200" r="195" fill="url(#gl)"/>
+<ellipse cx="200" cy="432" rx="150" ry="13" fill="#000" opacity=".35"/>
+<rect x="80" y="330" width="240" height="96" rx="6" fill="url(#wd)"/>
+<rect x="80" y="318" width="240" height="18" rx="4" fill="#8d5f3d"/>
+<rect x="80" y="318" width="240" height="3" rx="1.5" fill="#b98a62"/>
+<rect x="108" y="348" width="184" height="60" rx="4" fill="url(#pl)"/>
+<g fill="#3a2810"><rect x="120" y="361" width="98" height="6" rx="2"/><rect x="120" y="375" width="112" height="4" rx="2" opacity=".7"/><rect x="120" y="385" width="84" height="4" rx="2" opacity=".7"/><rect x="120" y="395" width="96" height="4" rx="2" opacity=".5"/></g>
+${qr('0147','x="242" y="356" width="42" height="42"')}
+<rect x="168" y="296" width="64" height="24" rx="4" fill="url(#br)"/>
+<path d="M186 296 L192 240 H208 L214 296Z" fill="url(#br)"/>
+<ellipse cx="200" cy="240" rx="22" ry="8" fill="url(#br)"/>
+<path d="M126 96 C72 92 72 170 142 180" fill="none" stroke="#b4862f" stroke-width="12" stroke-linecap="round"/>
+<path d="M274 96 C328 92 328 170 258 180" fill="none" stroke="#9a7024" stroke-width="12" stroke-linecap="round"/>
+<path d="M122 72 H278 C278 160 246 222 200 236 C154 222 122 160 122 72Z" fill="url(#br)"/>
+<ellipse cx="200" cy="72" rx="78" ry="12" fill="#f3dc9c"/>
+<ellipse cx="200" cy="74" rx="70" ry="8" fill="#9a7024"/>
+<path d="M146 92 C148 150 164 192 186 214" fill="none" stroke="#fff6d8" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+<path d="M200 120l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#f6e3a8" opacity=".9"/>
+</svg>`;
+
+const impacto = `<div class="steps">
+  <div><h3><i></i>Menos plástico</h3><p>Cada trofeo que recuperamos es uno que no se fabrica. Lo que no se puede restaurar se aprovecha como pieza para otros trofeos.</p></div>
+  <div><h3><i></i>Mayores protagonistas</h3><p>Quien dona no solo regala un objeto: nos cuenta su historia y puede entregar el trofeo en la final.</p></div>
+  <div><h3><i></i>Más visibilidad para ellas</h3><p>Los torneos femeninos de base ganan premios con valor y una historia que atrae a familias, prensa local y patrocinadores.</p></div>
+</div>`;
+
+const tarjeta = h => {
+  const [e, t] = estado(h);
+  return `<a class="card" href="#historia-${h.id}" data-e="${e}">
+    ${foto(`img/${h.id}-ahora.jpg`, `${h.deporte} · ${h.anio}`)}
+    <div class="body"><div><span class="tag ${e === 'entregado' ? 'ok' : ''}">${t}</span><span class="tag">Nº ${h.id}</span></div>
+    <h3>${h.titulo}</h3><p class="muted">${h.nombre}. ${h.resumen}</p><span class="more">Leer su historia →</span></div></a>`;
+};
+
+const ctas = `<section class="band violet"><div class="wrap two">
+  <div><h2>¿Tienes un trofeo guardado en casa?</h2><p>Dale una segunda vida y cuéntanos su historia. Nosotros nos encargamos del resto.</p><div class="btns"><a class="btn" href="#dona">Dona tu trofeo</a></div></div>
+  <div><h2>¿Organizas un torneo femenino?</h2><p>Premios con historia al precio de un trofeo convencional, y una entrega que nadie va a olvidar.</p><div class="btns"><a class="btn ghost" href="#torneo">Ver packs para torneos</a></div></div>
+</div></section>`;
+
+const ok = txt => `<p class="ok-msg" role="status" tabindex="-1">${txt}<br><span class="small muted">Prototipo: este formulario no envía ningún dato.</span></p>`;
+
+const V = {
+  inicio: () => `
+  <section class="band dark"><div class="wrap hero">
+    <div>
+      <p class="kicker">Empresa social · Madrid</p>
+      <h1>Los trofeos que ganaron nuestros mayores, en manos de las campeonas de hoy</h1>
+      <p class="lead">Recogemos los trofeos y medallas que las personas mayores guardan en casa, los restauramos y los entregamos en torneos femeninos de base. Cada uno lleva una placa con el nombre de su nueva ganadora y un QR con la historia de quien lo ganó primero.</p>
+      <div class="btns"><a class="btn" href="#historias">Leer historias</a><a class="btn ghost" href="#torneo">Organiza tu torneo</a></div>
+    </div>
+    <figure class="trofeo">${trofeoSVG}<figcaption class="small muted">Trofeo nº 0147 · Atletismo, 1972 → Fútbol sala alevín, 2026</figcaption></figure>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Cómo funciona</h2>
+    <div class="steps">
+      <div><h3><i></i>Una persona mayor nos lo dona</h3><p>Nos llama ella o su familia. Vamos a recogerlo a casa o lo deja en un punto de recogida.</p></div>
+      <div><h3><i></i>Escuchamos su historia</h3><p>Nos la cuenta en una charla de quince minutos: dónde lo ganó, qué significó y qué le diría a la próxima campeona.</p></div>
+      <div><h3><i></i>Lo restauramos</h3><p>Limpieza, pulido, peana nueva y placa grabada con QR. Si no se puede salvar, sus piezas sirven para otros trofeos.</p></div>
+      <div><h3><i></i>Lo gana una nueva campeona</h3><p>Lo entregamos en un torneo femenino de base y, si quiere, lo entrega quien lo ganó primero.</p></div>
+    </div>
+  </div></section>
+  <section class="band soft"><div class="wrap two" style="align-items:center">
+    ${foto('img/0147-entrega.jpg', 'María Luisa en la entrega, 2026')}
+    <div><p class="muted">Historia destacada · Trofeo nº 0147</p><h2>${H[0].titulo}</h2><p>${H[0].resumen} Cincuenta y tres años después, se lo entregó a un equipo alevín de fútbol sala en Getafe.</p>
+    <div class="btns"><a class="btn" href="#historia-0147">Leer la historia de María Luisa</a></div></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Un trofeo, tres impactos</h2>${impacto}</div></section>
+  <section class="band soft"><div class="wrap"><h2>Últimas historias</h2><div class="grid">${H.slice(1, 4).map(tarjeta).join('')}</div>
+    <div class="btns"><a class="btn ghost" href="#historias">Ver todas las historias</a></div></div></section>
+  ${ctas}`,
+
+  historias: () => `
+  <section class="band"><div class="wrap">
+    <h1>Historias</h1>
+    <p class="lead">Detrás de cada trofeo hay una persona que lo ganó primero. Estas son las que ya han encontrado nueva campeona y las que la están esperando.</p>
+    <div class="chips" role="group" aria-label="Filtrar historias">
+      <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+      <button class="chip" data-f="entregado" aria-pressed="false">Entregados</button>
+      <button class="chip" data-f="espera" aria-pressed="false">Esperando campeona</button>
+    </div>
+    <div class="grid" id="lista">${H.map(tarjeta).join('')}</div>
+  </div></section>
+  ${ctas}`,
+
+  dona: () => `
+  <section class="band dark"><div class="wrap hero">
+    <div><p class="kicker">Para personas mayores y sus familias</p>
+      <h1>¿Tienes trofeos guardados en casa?</h1>
+      <p class="lead">Ese trofeo del altillo puede volver a una final. Lo recogemos, lo restauramos y lo gana una niña o una chica en un torneo femenino de base. Tú decides si quieres contarnos su historia y entregarlo en persona.</p>
+      <div class="btns"><button class="btn" data-go="f-dona">Quiero donar</button><a class="btn ghost" href="#historias">Ver historias</a></div>
+      <p class="muted small" style="margin-top:18px">¿Prefieres llamar? 91 000 00 00, de lunes a viernes, de 10 a 14 h.</p>
+    </div>
+    ${foto('img/dona.jpg', 'Recogida de trofeos en un centro de mayores')}
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div><h2>Qué aceptamos</h2><ul class="list">
+      <li>Trofeos de metal, madera, cristal o resina, de cualquier deporte y época.</li>
+      <li>Medallas, con o sin cinta.</li>
+      <li>Trofeos rotos o incompletos: sus piezas sirven para restaurar otros.</li>
+      <li>Placas, figuras y peanas sueltas.</li></ul></div>
+    <div><h2>Qué pasa con tu trofeo</h2><ul class="list">
+      <li>Te llamamos para escuchar su historia y la escribimos contigo.</li>
+      <li>Lo restauramos en nuestro taller de Getafe y te avisamos de en qué torneo se entregará.</li>
+      <li>Te invitamos a la final para que lo entregues tú, o te enviamos fotos y los mensajes de las ganadoras.</li>
+      <li>Tu nombre queda grabado en la placa junto al de la nueva campeona.</li></ul></div>
+  </div></section>
+  <section class="band soft"><div class="wrap">
+    <h2>Puntos de recogida</h2>
+    <div class="steps">
+      <div><h3><i></i>Centro Municipal de Mayores</h3><p>Getafe centro · martes y jueves, de 10 a 13 h</p></div>
+      <div><h3><i></i>Polideportivo municipal</h3><p>Leganés · en la recepción, todos los días</p></div>
+      <div><h3><i></i>Nuestro taller</h3><p>Getafe · de lunes a viernes, de 10 a 14 h</p></div>
+      <div><h3><i></i>A domicilio</h3><p>Si no puedes desplazarte, vamos a tu casa sin coste.</p></div>
+    </div>
+    <p class="small muted">Direcciones de ejemplo del prototipo.</p>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div><h2>Cuéntanos qué quieres donar</h2><p>Te llamaremos en un par de días para conocer la historia y acordar la recogida.</p></div>
+    <form id="f-dona" data-sim>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="tel" type="tel" required autocomplete="tel"></label>
+      <label>¿Qué quieres donar?<select name="tipo"><option>Un trofeo</option><option>Medallas</option><option>Varios trofeos y medallas</option></select></label>
+      <label>Cuéntanos un poco de su historia<textarea name="historia" placeholder="Por ejemplo: lo gané en un torneo de baloncesto en 1978…"></textarea></label>
+      <label class="check"><input type="checkbox" name="entrega"> Me gustaría entregarlo yo en el torneo</label>
+      <button class="btn">Enviar</button>
+      ${ok('¡Gracias! Te llamaremos en un par de días para conocer la historia de tu trofeo.')}
+    </form>
+  </div></section>`,
+
+  torneo: () => `
+  <section class="band dark"><div class="wrap hero">
+    <div><p class="kicker">Para clubes, colegios, federaciones y empresas</p>
+      <h1>Premios con historia para tu torneo femenino</h1>
+      <p class="lead">Trofeos restaurados, con la placa de tu torneo y un QR con la historia de quien lo ganó primero. Al precio de un trofeo convencional y sin complicarte la logística.</p>
+      <div class="btns"><button class="btn" data-go="f-torneo">Pedir presupuesto</button><a class="btn ghost" href="#historia-0147">Ver un ejemplo</a></div>
+    </div>
+    ${foto('img/torneo.jpg', 'Podio con trofeos restaurados')}
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Por qué elegirnos</h2>
+    <div class="steps">
+      <div><h3><i></i>Un premio que emociona</h3><p>Cada ganadora recibe un trofeo único con una historia real detrás. Y puede entregarlo la persona que lo ganó primero.</p></div>
+      <div><h3><i></i>Sostenible de verdad</h3><p>No fabricamos plástico nuevo: reutilizamos trofeos que ya existen y aprovechamos sus piezas.</p></div>
+      <div><h3><i></i>Tu torneo, en las noticias</h3><p>Te damos la historia lista para redes sociales y una nota para la prensa local.</p></div>
+    </div></div></section>
+  <section class="band soft"><div class="wrap"><h2>Packs para torneos</h2>
+    <div class="grid">
+      <div class="pack"><h3>Medallas Vivas</h3><p class="precio">3,50 € <small>por medalla</small></p><p>Medallas recuperadas con cinta nueva del color de tu club. Desde 15 unidades.</p></div>
+      <div class="pack"><h3>Podio</h3><p class="precio">75 € <small>3 trofeos</small></p><p>Trofeos restaurados para 1.º, 2.º y 3.º puesto, con placa grabada y QR propio de cada historia.</p></div>
+      <div class="pack top"><span class="tag ok">El más pedido</span><h3>Gran Final</h3><p class="precio">149 €</p><p>Podio, 15 medallas, entrega por las personas donantes y kit de comunicación con la historia para redes y prensa.</p></div>
+      <div class="pack"><h3>Empresas y patrocinadores</h3><p class="precio">A medida</p><p>Patrocina los trofeos de un torneo femenino: tu marca aparece en la placa y en la web de cada historia.</p></div>
+    </div>
+    <p class="small muted">Precios orientativos del prototipo, IVA incluido.</p>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div><h2>Cómo trabajamos contigo</h2><ol class="tl">
+      <li><b>Paso 1</b>Nos cuentas tu torneo: fecha, deporte, categorías y número de premios.</li>
+      <li><b>Paso 2</b>Te proponemos trofeos del mismo deporte o con un estilo armonizado.</li>
+      <li><b>Paso 3</b>Grabamos las placas con el nombre del torneo y de las ganadoras.</li>
+      <li><b>Paso 4</b>Coordinamos la entrega con las personas donantes que quieran asistir.</li></ol></div>
+    <div><h2>Preguntas frecuentes</h2>
+      <details><summary>¿Los trofeos son iguales entre sí?</summary><p>Cada trofeo es único, pero preparamos lotes armonizados: misma peana de roble y misma placa, para que el podio se vea coherente.</p></details>
+      <details><summary>¿Y si el trofeo es de otro deporte?</summary><p>Lo contamos en su historia. A muchas ganadoras les encanta saber que su trofeo de fútbol sala fue antes de una atleta de 1972.</p></details>
+      <details><summary>¿Con cuánta antelación tengo que pedirlo?</summary><p>Recomendamos entre tres y cuatro semanas antes del torneo.</p></details>
+      <details><summary>¿Puede venir la persona donante a la entrega?</summary><p>Sí. Lo coordinamos con ella y con su familia, y le acompañamos el día del torneo.</p></details>
+    </div></div></section>
+  <section class="band soft"><div class="wrap two">
+    <div><h2>Pide tu presupuesto</h2><p>Te respondemos en 48 horas con una propuesta de trofeos para tu torneo.</p></div>
+    <form id="f-torneo" data-sim>
+      <label>Club u organización<input name="club" required autocomplete="organization"></label>
+      <label>Persona de contacto<input name="contacto" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Deporte y categoría<input name="deporte" placeholder="Por ejemplo: fútbol sala, alevín femenino"></label>
+      <label>Fecha del torneo<input name="fecha" type="date"></label>
+      <label>Pack que te interesa<select name="pack"><option>Medallas Vivas</option><option>Podio</option><option selected>Gran Final</option><option>Empresas y patrocinadores</option><option>Aún no lo sé</option></select></label>
+      <button class="btn">Pedir presupuesto</button>
+      ${ok('¡Recibido! Te enviaremos una propuesta en menos de 48 horas.')}
+    </form>
+  </div></section>`,
+
+  nosotros: () => `
+  <section class="band dark"><div class="wrap">
+    <p class="kicker">Quiénes somos</p>
+    <h1>Somos Trofeos Vivos</h1>
+    <p class="lead">Una empresa social que nació de una pregunta: ¿qué guardan nuestros mayores en casa que podría tener una segunda vida y, además, transmitir sus recuerdos? La respuesta estaba en las estanterías: sus trofeos.</p>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Nuestro triple impacto</h2>${impacto}</div></section>
+  <section class="band soft"><div class="wrap two">
+    <div><h2>Cómo nos financiamos</h2>
+      <p>Somos una empresa, no una ONG: los clubes, colegios y federaciones que organizan torneos nos compran los trofeos a un precio similar al de uno convencional. Las donaciones de las personas mayores son siempre gratuitas.</p>
+      <p>Reinvertimos el 40 % del beneficio en trofeos gratuitos para torneos femeninos sin recursos, y colaboramos con centros de mayores y ayuntamientos en sus programas de envejecimiento activo.</p></div>
+    <div><h2>Lo que nos mueve</h2><ul class="list">
+      <li>Que ninguna historia deportiva se quede olvidada en un altillo.</li>
+      <li>Que las personas mayores tengan un papel activo en el deporte de su barrio.</li>
+      <li>Que las deportistas de base reciban premios a la altura de su esfuerzo.</li></ul></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>El equipo</h2>
+    <div class="team">${[['AC','Ana Calvo'],['ÁR','Álvaro de la Roza'],['RV','Raquel del Valle'],['AP','Alejandra de Pablo'],['AG','Andrea García'],['LM','Lola Martínez']].map(([i, n]) => `<div><i>${i}</i><b>${n}</b><br><span class="small muted">Equipo fundador</span></div>`).join('')}</div>
+    <p class="muted" style="margin-top:24px">Proyecto nacido en la Universidad Carlos III de Madrid.</p>
+  </div></section>
+  ${ctas}`
+};
+
+const historia = h => {
+  const it = [
+    [h.anio, `${h.evento}: lo gana ${h.nombre}.`],
+    [`${h.anio + 1}–${h.donado.anio}`, `${h.donado.anio - h.anio} años guardado en casa.`],
+    [h.donado.anio, `Donación. ${h.donado.txt}`],
+    [h.destino ? h.destino.anio : 2026, `Restauración. ${h.rest}`],
+    h.destino ? [h.destino.anio, `Nueva campeona: ${h.destino.quien}. ${h.destino.entrega}`] : ['Próximamente', h.estado]
+  ];
+  return `
+  <section class="band"><div class="wrap">
+    <p class="scan">${qr(h.id)} Has escaneado el trofeo nº ${h.id}</p>
+    <div class="hist">
+      <article>
+        <p class="muted">${h.deporte} · ${h.prueba} · ${h.lugar}, ${h.anio}</p>
+        <h1>${h.titulo}</h1>
+        <p class="lead">La historia de <b>${h.nombre}</b>, la primera persona que ganó este trofeo.</p>
+        <div class="pair">${foto(`img/${h.id}-antes.jpg`, `${h.anio}`)}${foto(`img/${h.id}-ahora.jpg`, 'Restaurado')}</div>
+        ${h.p.map(x => `<p>${x}</p>`).join('')}
+        <blockquote>«${h.cita}»<cite>${h.nombre}</cite></blockquote>
+      </article>
+      <aside>
+        <div class="placa"><div><small>Trofeos Vivos · nº ${h.id}</small><span>${h.destino ? h.destino.placa : 'Próxima campeona'}</span><small>Ganado por primera vez por ${h.nombre} · ${h.deporte}, ${h.lugar} ${h.anio}</small></div>${qr(h.id, 'class="qr"')}</div>
+        <h2>La vida de este trofeo</h2>
+        <ol class="tl">${it.map(([a, t]) => `<li><b>${a}</b>${t}</li>`).join('')}</ol>
+        <div class="gracias">
+          <h2>Dale las gracias a ${h.corto}</h2>
+          <p class="muted">Le haremos llegar tu mensaje impreso.</p>
+          <form id="fg">
+            <label>Tu nombre<input name="n" required maxlength="60"></label>
+            <label>Tu mensaje<textarea name="t" required maxlength="400"></textarea></label>
+            <button class="btn">Enviar mi mensaje</button>
+          </form>
+          <div class="msgs" id="msgs"></div>
+          <p class="small muted">Mensajes de ejemplo. En el prototipo, los nuevos solo se guardan en este navegador.</p>
+        </div>
+      </aside>
+    </div>
+  </div></section>
+  <section class="band soft"><div class="wrap"><h2>Más historias</h2><div class="grid">${H.filter(x => x.id !== h.id).slice(0, 3).map(tarjeta).join('')}</div></div></section>
+  ${ctas}`;
+};
+
+const nf = () => `<section class="band"><div class="wrap"><h1>No encontramos esta página</h1><p>Puede que el enlace del QR esté incompleto.</p><div class="btns"><a class="btn" href="#inicio">Ir al inicio</a><a class="btn ghost" href="#historias">Ver historias</a></div></div></section>`;
+
+const app = document.getElementById('app');
+const menu = document.getElementById('menu');
+const burger = document.getElementById('burger');
+const NAMES = {inicio:'Trofeos Vivos', historias:'Historias · Trofeos Vivos', dona:'Dona tu trofeo · Trofeos Vivos', torneo:'Organiza tu torneo · Trofeos Vivos', nosotros:'Quiénes somos · Trofeos Vivos'};
+
+const store = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const mem = {};
+
+const wire = (h) => {
+  app.querySelectorAll('.foto img').forEach(img => {
+    const mark = () => img.parentNode.classList.add('vacia');
+    img.addEventListener('error', mark);
+    if (img.complete && img.naturalWidth === 0) mark();
+  });
+  app.querySelectorAll('form[data-sim]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault(); f.classList.add('sent'); const m = f.querySelector('.ok-msg'); if (m) m.focus();
+  }));
+  app.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.go); if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+  app.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    app.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    app.querySelectorAll('#lista .card').forEach(card => { card.hidden = !(c.dataset.f === 'todas' || card.dataset.e === c.dataset.f); });
+  }));
+  if (h) {
+    const key = 'tv-gracias-' + h.id;
+    const box = document.getElementById('msgs');
+    const draw = () => {
+      const all = (mem[key] || store.get(key)).concat(SEED[h.id] || []);
+      box.innerHTML = all.length ? all.map(m => `<div class="msg"><b>${esc(m.n)}</b><p>${esc(m.t)}</p></div>`).join('') : `<p class="muted">Todavía no hay mensajes. ¡Sé la primera en escribirle!</p>`;
+    };
+    document.getElementById('fg').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, n = f.n.value.trim(), t = f.t.value.trim();
+      if (!n || !t) return;
+      const list = [{n, t}].concat(mem[key] || store.get(key));
+      mem[key] = list; store.set(key, list); f.reset(); draw();
+    });
+    draw();
+  }
+};
+
+const route = () => {
+  const k = (location.hash || '#inicio').slice(1) || 'inicio';
+  let html, nav = k, h = null;
+  if (k.startsWith('historia-')) {
+    h = H.find(x => x.id === k.slice(9));
+    html = h ? historia(h) : nf(); nav = 'historias';
+    document.title = h ? `${h.corto} · Trofeos Vivos` : 'Trofeos Vivos';
+  } else {
+    html = (V[k] || nf)(); document.title = NAMES[k] || 'Trofeos Vivos';
+  }
+  app.innerHTML = html;
+  document.querySelectorAll('nav.menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + nav));
+  menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+  wire(h);
+};
+
+burger.addEventListener('click', () => {
+  const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o);
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

@@ -1,1 +1,0 @@
-# trofeos-vivos
